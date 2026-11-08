@@ -163,7 +163,14 @@ drawCard(hand: any[]) {
     this.cdr.detectChanges();
   }
 };
-
+drawCard2 () {
+  const playerHandCard1 = this.playerHand.shift();
+  this.playerHand2.push(playerHandCard1);
+};
+drawCard3 () {
+  const playerHand2Card1 = this.playerHand2.shift();
+  this.playerHand3.push(playerHand2Card1);
+};
 
 sum_card_value(hand:any []) {
     let sum_value=0;
@@ -306,43 +313,63 @@ S17(hand:any []) {
     return S17;
 
 };
-Stand() {
-  this.PlayersTurn=false;
 
-  while (this.sum_card_value(this.dealerHand) < 17 ||
-   this.sum_card_value(this.dealerHand) === 17 && this.DHS17 && this.S17(this.dealerHand)) {
-    this.drawCard(this.dealerHand);
-  }
+Stand() {
 
   const playerValue=this.sum_card_value(this.playerHand);
   const playerValue2=this.sum_card_value(this.playerHand2);
   const playerValue3=this.sum_card_value(this.playerHand3);
   const dealerValue=this.sum_card_value(this.dealerHand);
 
-  if (this.playerValue === 21) {
-    this.gameResult = "WON - BlackJack";
-    this.BankRoll += this.bet*2.5;
-  }else if (this.Surr) {
-    this.gameResult = "Surrenderd"
-  }else if (playerValue === 21) {
-    this.gameResult = "WON - BlackJack"
-    this.BankRoll += this.bet*2.5
-  }else if (dealerValue > 21) {
-    this.gameResult = "DEALER BUST - WON"; 
-    this.BankRoll += this.bet*2
-  } else if (playerValue > dealerValue) {
-    this.gameResult = "WON"
-    this.BankRoll += this.bet*2
-  } else if (playerValue < dealerValue) {
-    this.gameResult = "LOST"
-  } else {
-    this.gameResult = "PUSH (Tie)"
-    this.BankRoll += this.bet;
-  }
+  const handValues = [playerValue, playerValue2, playerValue3]
 
-  this.gameOver = true;
-  this.cdr.detectChanges();
+  if (this.activeHand === 3) {
+    this.activeHand--;
+  }
+  else if (this.activeHand === 2) {
+    this.activeHand--;
+  }
+  else if (this.activeHand === 1) {
+    this.activeHand--;
+  }
+  else if (this.activeHand === 0) {
+    this.PlayersTurn=false;
+
+    while (this.sum_card_value(this.dealerHand) < 17 ||
+      this.sum_card_value(this.dealerHand) === 17 && this.DHS17 && this.S17(this.dealerHand)) {
+      this.drawCard(this.dealerHand);
+    };
+
+    for (let i = handValues.length -1; i >= 0; i--) {
+
+      let currentHandValue = handValues[i];
+      
+      if (currentHandValue === 21) {
+          this.gameResult = "WON - BlackJack";
+          this.BankRoll += this.bet*2.5;
+        }else if (this.Surr) {
+          this.gameResult = "Surrenderd"
+        }else if (dealerValue > 21) {
+          this.gameResult = "DEALER BUST - WON"; 
+          this.BankRoll += this.bet*2
+        } else if (currentHandValue > dealerValue) {
+          this.gameResult = "WON"
+          this.BankRoll += this.bet*2
+        } else if (currentHandValue < dealerValue) {
+          this.gameResult = "LOST"
+        } else {
+          this.gameResult = "PUSH (Tie)"
+          this.BankRoll += this.bet;
+        };
+
+    };
+
+    this.gameOver = true;
+    this.cdr.detectChanges();
+  };
+  
 };
+
 resetHand() {
   this.DealNotActive = false;
   this.gameOver=false;
@@ -377,10 +404,22 @@ resetHand() {
     this.Stand();
   }
 };
+
+activeHand:number = 1;
 Hit () {
   if (!this.PlayersTurn || this.isShuffling) return;
 
-  this.drawCard(this.playerHand);
+  if (this.activeHand === 1) {
+    this.drawCard(this.playerHand);
+  }
+  else if (this.activeHand === 2) {
+    this.drawCard(this.playerHand2);
+  }
+  else if (this.activeHand === 3) {
+    this.drawCard(this.playerHand3);
+  };
+
+  
 };
 SPL:boolean = false;
 SPLC () {
@@ -393,31 +432,35 @@ SPLL:boolean = false;
 SPLCount = 0;
 SPLMove:boolean = false;
 SPLMove2:boolean = false;
+
 Split () {
   
   this.SPLH = true;
   
-  if (this.SPLCount === 2) {
+  if (this.SPLCount === 0) {
+    this.SPLMove = true;
+
+    this.drawCard2();
+    this.drawCard(this.playerHand);
+    this.drawCard(this.playerHand2);
+
+    this.activeHand++;
+  }
+  else if (this.SPLCount === 1) {
+    this.SPLMove2 = true;
+
+    this.drawCard3();
+    this.drawCard(this.playerHand2);
+    this.drawCard(this.playerHand3);
+
+    this.activeHand++;
+  }
+  else if (this.SPLCount === 2) {
     this.SPLL = true;
     return;
-  }else {
-    this.SPLMove = true;
-  }
-
-  if (this.SPLCount === 1) {
-    this.SPLMove2 = true;
-  }
-
-  if (this.SPLMove2) {
-    this.drawCard(this.playerHand3);
-    this.drawCard(this.playerHand3);
-  }else {
-    this.drawCard(this.playerHand2);
-    this.drawCard(this.playerHand2);
   }
   
   this.SPLCount++;
 }
 
 };
-
