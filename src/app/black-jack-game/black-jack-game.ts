@@ -18,6 +18,7 @@ export class BlackJackGame implements OnInit {
   constructor(
     private cdr: ChangeDetectorRef,
     private router: Router,
+
   ) {}
 
   
@@ -164,12 +165,12 @@ drawCard(hand: any[]) {
   }
 };
 drawCard2 () {
-  const playerHandCard1 = this.playerHand.shift();
-  this.playerHand2.push(playerHandCard1);
+  const [playerCard] = this.playerHand.splice(1,1);
+  this.playerHand2.push(playerCard)
 };
 drawCard3 () {
-  const playerHand2Card1 = this.playerHand2.shift();
-  this.playerHand3.push(playerHand2Card1);
+  const [playerCard] = this.playerHand2.splice(1,1);
+  this.playerHand3.push(playerCard)
 };
 
 sum_card_value(hand:any []) {
@@ -433,6 +434,11 @@ SPLCount = 0;
 SPLMove:boolean = false;
 SPLMove2:boolean = false;
 
+smallHand1 = false;
+smallHand2 = false;
+bigHand2 = false;
+bigHand3 = false;
+
 Split () {
   
   this.SPLH = true;
@@ -444,6 +450,9 @@ Split () {
     this.drawCard(this.playerHand);
     this.drawCard(this.playerHand2);
 
+    this.smallHand1 = true;
+    this.bigHand2 = true;
+
     this.activeHand++;
   }
   else if (this.SPLCount === 1) {
@@ -453,14 +462,22 @@ Split () {
     this.drawCard(this.playerHand2);
     this.drawCard(this.playerHand3);
 
+    this.bigHand2 = false;
+    this.smallHand2 = true;
+    this.bigHand3 = true;
+
     this.activeHand++;
   }
-  else if (this.SPLCount === 2) {
+
+  this.SPLCount++;
+
+  if (this.SPLCount === 2) {
     this.SPLL = true;
+    this.SPL = false;
+
     return;
   }
   
-  this.SPLCount++;
 }
 
 };

@@ -182,7 +182,7 @@
     @if (BET) {
     <div class="card-container_player" name="playerHand" [class.move]="SPLMove">
         @for (card of playerHand; track card.id) {
-        <div class="card_player">
+        <div class="card_player" [class.small-hand]="smallHand1">
             @if (!this.DealNotActive) {
                 <img class="back_card_pattern" src="back_card_pattern/back_card_pattern.jpg">
             }@else{
@@ -215,7 +215,7 @@
 
     <div class="card-container_player" name="playerHand" [class.move2]="SPLMove2">
         @for (card of playerHand2; track card.id) {
-        <div class="card_player">
+        <div class="card_player" [class.small-hand]="smallHand2" [class.big-hand]="bigHand2">
                 <div class="value">{{card.value}}</div> 
                     <div>{{card.card_pattern}}</div>
                     <div class="down">
@@ -229,7 +229,7 @@
     @if (SPLMove2) {
         <div class="card-container_player" name="playerHand">
             @for (card of playerHand3; track card.id) {
-                <div class="card_player">
+                <div class="card_player" [class.big-hand]="bigHand3">
                     <div class="value">{{card.value}}</div> 
                         <div>{{card.card_pattern}}</div>
                         <div class="down">

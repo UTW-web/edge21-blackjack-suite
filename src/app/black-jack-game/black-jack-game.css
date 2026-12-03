@@ -163,8 +163,8 @@ input:checked + .slider:before {
 .card_dealer {
   position:relative;
   border:2px solid black;
-  width: clamp(80px, 10vw, 150px);
-  font-size: clamp(15px, 2vw, 23px);
+  width: clamp(90px, 12vw, 160px);
+  font-size: clamp(17px, 3vw, 26px);
   height: auto;
   aspect-ratio: 2 / 3.5;
   background-color:white;
@@ -173,6 +173,21 @@ input:checked + .slider:before {
   padding:5px;
   overflow: hidden;
 }
+
+.card_player.small-hand {
+  width: clamp(78px, 8vw, 150px);
+  font-size: clamp(13px, 2vw, 23px);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              font-size 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card_player.big-hand {
+  width: clamp(92px, 13vw, 163px);
+  font-size: clamp(18px, 4vw, 29px);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              font-size 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .card_dealer {
   transform: rotate(180deg);
 }
@@ -189,7 +204,8 @@ input:checked + .slider:before {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap:20px;
+  gap:22px;
+  padding:4px; /* space between cardHands */
 }
 .card-container_player {
   bottom: 20px;
