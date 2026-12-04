@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796342498657,
+  "timestamp": 1796386330112,
   "index": "/edge21-blackjack-suite/index.html",
   "assetGroups": [
     {
@@ -12,7 +12,7 @@
       },
       "urls": [
         "/edge21-blackjack-suite/index.html",
-        "/edge21-blackjack-suite/main-F3MBGYNO.js",
+        "/edge21-blackjack-suite/main-PEN22PPI.js",
         "/edge21-blackjack-suite/manifest.webmanifest",
         "/edge21-blackjack-suite/styles-C2EMLPQA.css"
       ],
@@ -96,8 +96,8 @@
     "/edge21-blackjack-suite/icons/apple-touch-icon.png": "684300fc377b688cf2785fb367fe29c8d61e29b7",
     "/edge21-blackjack-suite/icons/favicon-16x16.png": "af5988f7cd50a4ee588266ee537db5f9f9bede15",
     "/edge21-blackjack-suite/icons/favicon-32x32.png": "facc87a1fa2b01f2414e6a529f2c2e0714762a84",
-    "/edge21-blackjack-suite/index.html": "041dc0cf018122c37fce305041fe34c2dcfa36e8",
-    "/edge21-blackjack-suite/main-F3MBGYNO.js": "e643ddf3b5d2edee00eb277b47998e1197107eff",
+    "/edge21-blackjack-suite/index.html": "6ff69b869aaeda158f74c9be1746b703b8296b19",
+    "/edge21-blackjack-suite/main-PEN22PPI.js": "6b98c754c3ed27ad97da14b9a4186be5ae90a178",
     "/edge21-blackjack-suite/manifest.webmanifest": "7763ff9a4d99d4817df608a73d70f7a43a0ad8e2",
     "/edge21-blackjack-suite/styles-C2EMLPQA.css": "c04f77e36ed21c2af8e84876892e3f99847d6418"
   },
