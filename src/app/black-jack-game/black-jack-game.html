@@ -116,7 +116,7 @@
                 <button  id="hit" class="buttons-player" [disabled]="BET2" (click)="Hit()">HIT</button>
                 <button  id="stand" class="buttons-player" [disabled]="BET2" (click)="Stand()">STD</button>
                 <button  id="double" class="buttons-player" [disabled]="!DA || BET2" (click)="Double()">DBL</button>
-                <button  id="split" class="buttons-player" [disabled]="BET2 || !SPL && SPLL" (click)="Split()">SPL</button>
+                <button  id="split" class="buttons-player" [disabled]="BET2 || !SPL" (click)="Split()">SPL</button>
                 <button  id="surrender" class="buttons-player" [disabled]="!SURR || BET2" (click)="Surrender()">SUR</button>
             </div>
 

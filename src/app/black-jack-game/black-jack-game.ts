@@ -102,8 +102,8 @@ endGame (message:string) {
     //card objects
     const card_patterns = ['❤️', '♦️', '♠️', '♣️'];
     const card_value: Record<string, number> = {
-     /*  '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10,
-      'J': 10, 'Q': 10, 'K': 10,  */
+      // '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10,
+      'J': 10, 'Q': 10, 'K': 10,  
       'A': 11
     };
 
@@ -422,12 +422,24 @@ Hit () {
 
   
 };
+
 SPL:boolean = false;
 SPLC () {
-      if (this.playerHand.length === 2 && this.playerHand[0].value === this.playerHand[1].value) {
-        this.SPL = true;
-      }
-}
+
+  const hand =
+    this.activeHand === 2
+      ? this.playerHand2
+      : this.activeHand === 3
+        ? this.playerHand3
+        : this.playerHand;
+
+  this.SPL =
+    this.SPLCount < 2 &&
+    hand.length === 2 &&
+    hand[0]?.value !== undefined &&
+    hand[0]?.value === hand[1]?.value;
+};
+
 SPLH:boolean = false;
 SPLL:boolean = false;
 SPLCount = 0;
@@ -442,6 +454,7 @@ bigHand3 = false;
 Split () {
   
   this.SPLH = true;
+  this.SPLC()
   
   if (this.SPLCount === 0) {
     this.SPLMove = true;
@@ -452,7 +465,7 @@ Split () {
 
     this.smallHand1 = true;
     this.bigHand2 = true;
-
+    
     this.activeHand++;
   }
   else if (this.SPLCount === 1) {
@@ -472,7 +485,6 @@ Split () {
   this.SPLCount++;
 
   if (this.SPLCount === 2) {
-    this.SPLL = true;
     this.SPL = false;
 
     return;
